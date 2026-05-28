@@ -1,0 +1,71 @@
+﻿@using Home_Simulation_1.Areas.Admin.ViewModels.Employee
+@using Home_Simulation_1.Models
+@model UpdateEmployeeVM
+
+<div>
+    <h2>Update Employee</h2>
+
+    <form asp-controller="Employee"
+          asp-action="Update"
+          method="post"
+          enctype="multipart/form-data">
+
+        <input asp-for="Id" type="hidden" />
+
+        <div class="mb-3">
+            <label class="form-label">Employee Name</label>
+
+            <input asp-for="Name"
+                   class="form-control" />
+
+            <span asp-validation-for="Name"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Employee Surname</label>
+
+            <input asp-for="Surname"
+                   class="form-control" />
+
+            <span asp-validation-for="Surname"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label>Position</label>
+
+            <select asp-for="PositionId"
+                    class="form-control">
+
+                @foreach (Position position in ViewBag.Positions)
+                {
+                    <option value="@position.Id">
+                        @position.Name
+                    </option>
+                }
+
+            </select>
+
+            <span asp-validation-for="PositionId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="form-group mt-3">
+            <label>Select file</label>
+
+            <input asp-for="ImageFile"
+                   type="file"
+                   class="form-control-file" />
+
+            <span asp-validation-for="ImageFile"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary mt-3">
+            Submit
+        </button>
+
+    </form>
+</div>

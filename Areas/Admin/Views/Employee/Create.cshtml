@@ -1,0 +1,59 @@
+﻿@using Home_Simulation_1.Areas.Admin.ViewModels.Employee
+@using Home_Simulation_1.Models
+@model CreateEmployeeVM
+
+<div>
+    <h2>Create Employee</h2>
+
+    <form asp-controller="Employee"
+          asp-action="Create"
+          method="post"
+          enctype="multipart/form-data">
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Surname</label>
+            <input asp-for="Surname" class="form-control" />
+            <span asp-validation-for="Surname" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Position</label>
+
+            <select asp-for="PositionId" class="form-control">
+                <option value="">Select</option>
+
+                @foreach (Position position in ViewBag.Positions)
+                {
+                    <option value="@position.Id">
+                        @position.Name
+                    </option>
+                }
+            </select>
+
+            <span asp-validation-for="PositionId"
+                  class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>Image</label>
+            <input asp-for="ImageFile"
+                   type="file"
+                   class="form-control" />
+
+            <span asp-validation-for="ImageFile"
+                  class="text-danger"></span>
+        </div>
+
+        <button type="submit"
+                class="btn btn-primary">
+            Submit
+        </button>
+
+    </form>
+</div>

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Home_Simulation_1.Areas.Admin.ViewModels.Employee
+namespace Home_Simulation_3.Areas.Admin.ViewModels.Employee
 {
     public class CreateEmployeeVM
     {

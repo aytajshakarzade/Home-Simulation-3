@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace Home_Simulation_1.Areas.Admin.Views
+namespace Home_Simulation_3.Areas.Admin.Views
 {
     public class _ViewStartModel : PageModel
     {

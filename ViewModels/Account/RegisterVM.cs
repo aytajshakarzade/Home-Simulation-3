@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Home_Simulation_1.ViewModels.Account
+namespace Home_Simulation_3.ViewModels.Account
 {
     public record RegisterVM
     {

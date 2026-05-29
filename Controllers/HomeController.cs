@@ -1,10 +1,10 @@
-using Home_Simulation_1.DAL.Contexts;
-using Home_Simulation_1.Models;
+using Home_Simulation_3.DAL.Contexts;
+using Home_Simulation_3.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
-namespace Home_Simulation_1.Controllers
+namespace Home_Simulation_3.Controllers
 {
     public class HomeController : Controller
     {

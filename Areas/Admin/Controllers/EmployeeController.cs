@@ -1,11 +1,11 @@
-﻿using Home_Simulation_1.Areas.Admin.ViewModels.Employee;
-using Home_Simulation_1.DAL.Contexts;
-using Home_Simulation_1.Models;
-using Home_Simulation_1.Utilities;
+﻿using Home_Simulation_3.Areas.Admin.ViewModels.Employee;
+using Home_Simulation_3.DAL.Contexts;
+using Home_Simulation_3.Models;
+using Home_Simulation_3.Utilities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
-namespace Home_Simulation_1.Areas.Admin.Controllers
+namespace Home_Simulation_3.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class EmployeeController : Controller

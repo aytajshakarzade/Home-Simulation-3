@@ -1,9 +1,9 @@
-﻿using Home_Simulation_1.Models;
-using Home_Simulation_1.ViewModels.Account;
+﻿using Home_Simulation_3.Models;
+using Home_Simulation_3.ViewModels.Account;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Home_Simulation_1.Controllers
+namespace Home_Simulation_3.Controllers
 {
     public class AccountController : Controller
     {
@@ -11,7 +11,7 @@ namespace Home_Simulation_1.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly SignInManager<AppUser> _signInManager;
 
-        public AccountController(RoleManager<IdentityRole> roleManager, UserManager<AppUser> userManager,SignInManager<AppUser>signInManager)
+        public AccountController(RoleManager<IdentityRole> roleManager, UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
         {
             _roleManager = roleManager;
             _userManager = userManager;
@@ -21,34 +21,38 @@ namespace Home_Simulation_1.Controllers
         {
             return View();
         }
+
         [HttpPost]
         public async Task<IActionResult> Register(RegisterVM registerVM)
         {
-            if(!ModelState.IsValid) return View(registerVM);
+            if (!ModelState.IsValid) return View(registerVM);
             AppUser user = new AppUser()
             {
                 UserName = registerVM.UserName,
                 Name = registerVM.Name,
                 Surname = registerVM.Surname,
                 Email = registerVM.Email,
-
             };
+
             IdentityResult result = await _userManager.CreateAsync(user, registerVM.Password);
             if (!result.Succeeded)
             {
                 foreach (var error in result.Errors)
                 {
                     ModelState.AddModelError(string.Empty, error.Description);
+                    return View(registerVM);
                 }
             }
             await _userManager.AddToRoleAsync(user, "User");
-
             return RedirectToAction(nameof(Login));
         }
+
+
         public IActionResult Login()
         {
             return View();
         }
+
         [HttpPost]
         public async Task<IActionResult> Login(LoginVM loginVM)
         {
@@ -75,6 +79,7 @@ namespace Home_Simulation_1.Controllers
             await _signInManager.SignOutAsync();
             return RedirectToAction("Index", "Home");
         }
+
         //public async Task<IActionResult> CreateRoles()
         //{
         //    await _roleManager.CreateAsync(new IdentityRole("User"));

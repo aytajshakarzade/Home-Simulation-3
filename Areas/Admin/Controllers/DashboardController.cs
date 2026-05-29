@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 
-namespace Home_Simulation_1.Areas.Admin.Controllers
+namespace Home_Simulation_3.Areas.Admin.Controllers
 {
     [Area("Admin")]
     public class DashboardController : Controller

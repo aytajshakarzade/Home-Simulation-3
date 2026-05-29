@@ -1,4 +1,4 @@
-﻿namespace Home_Simulation_1.Models.Base
+﻿namespace Home_Simulation_3.Models.Base
 {
     public class BaseEntity
     {

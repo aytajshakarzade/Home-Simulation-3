@@ -1,6 +1,6 @@
-﻿using Home_Simulation_1.Models.Base;
+﻿using Home_Simulation_3.Models.Base;
 
-namespace Home_Simulation_1.Models
+namespace Home_Simulation_3.Models
 {
     public class Employee:BaseEntity
     {

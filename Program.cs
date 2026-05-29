@@ -1,9 +1,9 @@
-using Home_Simulation_1.DAL.Contexts;
-using Home_Simulation_1.Models;
+using Home_Simulation_3.DAL.Contexts;
+using Home_Simulation_3.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
-namespace Home_Simulation_1
+namespace Home_Simulation_3
 {
     public class Program
     {

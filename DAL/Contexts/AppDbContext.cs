@@ -1,8 +1,8 @@
-﻿using Home_Simulation_1.Models;
+﻿using Home_Simulation_3.Models;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
-namespace Home_Simulation_1.DAL.Contexts
+namespace Home_Simulation_3.DAL.Contexts
 {
     public class AppDbContext : IdentityDbContext<AppUser>
     {

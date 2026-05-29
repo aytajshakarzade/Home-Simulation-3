@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Home_Simulation_1.Areas.Admin.ViewModels.Position
+namespace Home_Simulation_3.Areas.Admin.ViewModels.Position
 {
     public record CreatePositionVM
     {
